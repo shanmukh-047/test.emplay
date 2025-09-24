@@ -1,0 +1,14 @@
+<div class="card-list">
+  <div class="card" *ngFor="let card of cards">
+    <h3>{{card.title}}</h3>
+    <p>{{card.description}}</p>
+    <button (click)="editCard(card)">Edit</button>
+  </div>
+</div>
+
+<app-edit-modal
+  *ngIf="editingCard"
+  [description]="editingCard.description"
+  (save)="saveEdit($event)"
+  (cancel)="cancelEdit()">
+</app-edit-modal>
